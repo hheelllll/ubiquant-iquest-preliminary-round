@@ -1,5 +1,7 @@
 # 九坤大模型性能优化挑战赛 · 初赛题解存档
 
+中文 | [English](README.en.md)
+
 > IQuest Competition · `preliminary-round` · NVIDIA H20 · Triton / CUDA C++
 
 本仓库收录了我在九坤大模型性能优化挑战赛初赛（[IQuest Competition · preliminary-round](https://competition.iquestlab.com/contests/preliminary-round)）中 5 道题的**题面、最佳提交代码与逐用例成绩**，用于存档与交流。
