@@ -1,0 +1,90 @@
+{
+  "problem": "A",
+  "title": "Grouped GEMM + SwiGLU 反向融合：计算 dP 与 dU",
+  "slug": "q1-swiglu-backward-fused-v1",
+  "difficulty": "HARD",
+  "contest": "preliminary-round",
+  "contest_url": "https://competition.iquestlab.com/contests/preliminary-round",
+  "submission_id": "cmx1gjnl9jnu6v20ajhrfcmpm",
+  "submission_url": "https://competition.iquestlab.com/submissions/cmx1gjnl9jnu6v20ajhrfcmpm",
+  "submitted_at_utc": "2026-11-29T06:28:04.271Z",
+  "submitted_at_beijing": "2026-11-29 14:28:04",
+  "language": "Triton",
+  "gpu": "H20",
+  "status": "ACCEPTED",
+  "tests_passed": "8/8",
+  "timing_protocol": "gpu-only-median-fresh-2",
+  "total_runtime_ms": 21.9356955,
+  "gflops": 132033.442701884,
+  "evaluation_ms": 151942,
+  "base_points": 1000,
+  "max_points": 1500,
+  "contest_points": 939.8037,
+  "scoring": "sum over cases of (base_points / N) * min(1.5, baseline_ms / runtime_ms), rounded half-up to 4 decimals",
+  "cases": [
+    {
+      "name": "shape-a-near_uniform-avg256",
+      "baseline_ms": 0.2940135,
+      "runtime_ms": 0.313232,
+      "speedup": 0.9386445190785105,
+      "points": 117.33056488481381,
+      "gflops": 123405.9919293048
+    },
+    {
+      "name": "shape-a-near_uniform-avg2048",
+      "baseline_ms": 2.122787,
+      "runtime_ms": 2.231841,
+      "speedup": 0.9511372001858556,
+      "points": 118.89215002323193,
+      "gflops": 138557.2024673801
+    },
+    {
+      "name": "shape-a-very_skewed-avg256",
+      "baseline_ms": 0.296559,
+      "runtime_ms": 0.315216,
+      "speedup": 0.9408120146185472,
+      "points": 117.60150182731842,
+      "gflops": 122629.2626770215
+    },
+    {
+      "name": "shape-a-very_skewed-avg2048",
+      "baseline_ms": 2.132275,
+      "runtime_ms": 2.2356015,
+      "speedup": 0.9537813425156496,
+      "points": 119.2226678144562,
+      "gflops": 138324.1357245466
+    },
+    {
+      "name": "shape-b-near_uniform-avg256",
+      "baseline_ms": 0.954762,
+      "runtime_ms": 1.000017,
+      "speedup": 0.9547457693219216,
+      "points": 119.3432211652402,
+      "gflops": 128846.8284839158
+    },
+    {
+      "name": "shape-b-near_uniform-avg2048",
+      "baseline_ms": 6.7593665,
+      "runtime_ms": 7.40559,
+      "speedup": 0.9127384178708247,
+      "points": 114.09230223385308,
+      "gflops": 139191.0909245583
+    },
+    {
+      "name": "shape-b-very_skewed-avg256",
+      "baseline_ms": 0.959594,
+      "runtime_ms": 1.0071845,
+      "speedup": 0.9527489749891902,
+      "points": 119.09362187364877,
+      "gflops": 127929.9064669879
+    },
+    {
+      "name": "shape-b-very_skewed-avg2048",
+      "baseline_ms": 6.786966,
+      "runtime_ms": 7.4270135,
+      "speedup": 0.913821686199978,
+      "points": 114.22771077499725,
+      "gflops": 138789.5889835127
+    }
+  ]
+}

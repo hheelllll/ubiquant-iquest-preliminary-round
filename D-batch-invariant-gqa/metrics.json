@@ -1,0 +1,82 @@
+{
+  "problem": "D",
+  "title": "Batch-invariant GQA",
+  "slug": "batch-invariant-gqa-example-v1",
+  "difficulty": "EXPERT",
+  "contest": "preliminary-round",
+  "contest_url": "https://competition.iquestlab.com/contests/preliminary-round",
+  "submission_id": "cmx1awvyncbblv20ahbqz5fbb",
+  "submission_url": "https://competition.iquestlab.com/submissions/cmx1awvyncbblv20ahbqz5fbb",
+  "submitted_at_utc": "2026-11-29T03:50:23.955Z",
+  "submitted_at_beijing": "2026-11-29 11:50:23",
+  "language": "CUDA C++",
+  "gpu": "H20",
+  "status": "ACCEPTED",
+  "tests_passed": "8/8",
+  "timing_protocol": "gpu-only-median-fresh-2",
+  "total_runtime_ms": 22.898083,
+  "gflops": null,
+  "evaluation_ms": 256163,
+  "base_points": 1000,
+  "max_points": 1500,
+  "contest_points": 732.3626,
+  "scoring": "sum over cases of (base_points / N) * min(1.5, baseline_ms / runtime_ms), rounded half-up to 4 decimals",
+  "cases": [
+    {
+      "name": "decode_b2_k512",
+      "baseline_ms": 0.01296,
+      "runtime_ms": 0.012832,
+      "speedup": 1.0099750623441397,
+      "points": 126.24688279301746
+    },
+    {
+      "name": "decode_b1_k8192",
+      "baseline_ms": 0.022336,
+      "runtime_ms": 0.030032,
+      "speedup": 0.743740010655301,
+      "points": 92.96750133191263
+    },
+    {
+      "name": "decode_b1_k65536",
+      "baseline_ms": 0.092032,
+      "runtime_ms": 0.109073,
+      "speedup": 0.8437651847845021,
+      "points": 105.47064809806277
+    },
+    {
+      "name": "decode_b4_varlen",
+      "baseline_ms": 0.155728,
+      "runtime_ms": 0.2006245,
+      "speedup": 0.7762162647134323,
+      "points": 97.02703308917904
+    },
+    {
+      "name": "mixed_decode_prefill4096",
+      "baseline_ms": 2.7868105,
+      "runtime_ms": 5.023825500000001,
+      "speedup": 0.5547188094013217,
+      "points": 69.33985117516521
+    },
+    {
+      "name": "mixed_decode_dominant",
+      "baseline_ms": 0.164945,
+      "runtime_ms": 0.219841,
+      "speedup": 0.7502922566764162,
+      "points": 93.78653208455202
+    },
+    {
+      "name": "prefill_b1_q8192",
+      "baseline_ms": 3.981958,
+      "runtime_ms": 6.752424,
+      "speedup": 0.5897079330326414,
+      "points": 73.71349162908017
+    },
+    {
+      "name": "prefill_b4_q2048",
+      "baseline_ms": 6.229282,
+      "runtime_ms": 10.549431,
+      "speedup": 0.5904851171593994,
+      "points": 73.81063964492492
+    }
+  ]
+}

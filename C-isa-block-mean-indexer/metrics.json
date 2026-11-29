@@ -1,0 +1,58 @@
+{
+  "problem": "C",
+  "title": "ISA Block-Mean Indexer：稀疏选择的打分与 Top-K",
+  "slug": "isa-block-mean-indexer-v1",
+  "difficulty": "EXPERT",
+  "contest": "preliminary-round",
+  "contest_url": "https://competition.iquestlab.com/contests/preliminary-round",
+  "submission_id": "cmx1d85vwfpnrrebcvs81d1rq",
+  "submission_url": "https://competition.iquestlab.com/submissions/cmx1d85vwfpnrrebcvs81d1rq",
+  "submitted_at_utc": "2026-11-29T04:55:09.264Z",
+  "submitted_at_beijing": "2026-11-29 12:55:09",
+  "language": "CUDA C++",
+  "gpu": "H20",
+  "status": "ACCEPTED",
+  "tests_passed": "4/4",
+  "timing_protocol": "gpu-only-median-fresh-2",
+  "total_runtime_ms": 3.306026,
+  "gflops": 53404.51371448339,
+  "evaluation_ms": 43719,
+  "base_points": 1500,
+  "max_points": 2250,
+  "contest_points": 982.422,
+  "scoring": "sum over cases of (base_points / N) * min(1.5, baseline_ms / runtime_ms), rounded half-up to 4 decimals",
+  "cases": [
+    {
+      "name": "prefill_8k",
+      "baseline_ms": 0.400721,
+      "runtime_ms": 0.6271215,
+      "speedup": 0.6389846305699932,
+      "points": 239.61923646374746,
+      "gflops": 147247.0595634179
+    },
+    {
+      "name": "prefill_chunk_8k_32k",
+      "baseline_ms": 1.04765,
+      "runtime_ms": 1.9463415,
+      "speedup": 0.5382662806090298,
+      "points": 201.8498552283862,
+      "gflops": 100404.2774446314
+    },
+    {
+      "name": "decode_b8_16k",
+      "baseline_ms": 0.0425605,
+      "runtime_ms": 0.050081,
+      "speedup": 0.849833270102434,
+      "points": 318.68747628841277,
+      "gflops": 19770.32982568239
+    },
+    {
+      "name": "decode_b32_128k",
+      "baseline_ms": 0.4045125,
+      "runtime_ms": 0.682482,
+      "speedup": 0.5927079395500541,
+      "points": 222.26547733127026,
+      "gflops": 27829.09598787954
+    }
+  ]
+}

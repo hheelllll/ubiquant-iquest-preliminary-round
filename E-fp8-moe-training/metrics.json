@@ -1,0 +1,58 @@
+{
+  "problem": "E",
+  "title": "FP8 MoE 正反向加速",
+  "slug": "fp8-moe-training-example-v1",
+  "difficulty": "EXPERT",
+  "contest": "preliminary-round",
+  "contest_url": "https://competition.iquestlab.com/contests/preliminary-round",
+  "submission_id": "cmx1ekavwhaqv9amcuk2m6rqm",
+  "submission_url": "https://competition.iquestlab.com/submissions/cmx1ekavwhaqv9amcuk2m6rqm",
+  "submitted_at_utc": "2026-11-29T05:32:35.232Z",
+  "submitted_at_beijing": "2026-11-29 13:32:35",
+  "language": "CUDA C++",
+  "gpu": "H20",
+  "status": "ACCEPTED",
+  "tests_passed": "4/4",
+  "timing_protocol": "gpu-only-median-fresh-2",
+  "total_runtime_ms": 104.3916475,
+  "gflops": 172663.8543863024,
+  "evaluation_ms": 91680,
+  "base_points": 1500,
+  "max_points": 2250,
+  "contest_points": 952.0145,
+  "scoring": "sum over cases of (base_points / N) * min(1.5, baseline_ms / runtime_ms), rounded half-up to 4 decimals",
+  "cases": [
+    {
+      "name": "train-A-uniform",
+      "baseline_ms": 7.7667445,
+      "runtime_ms": 12.1409415,
+      "speedup": 0.6397151736543661,
+      "points": 239.8931901203873,
+      "gflops": 171926.8728752214
+    },
+    {
+      "name": "train-A-hot",
+      "baseline_ms": 7.688111,
+      "runtime_ms": 12.202175,
+      "speedup": 0.6300607063904591,
+      "points": 236.27276489642216,
+      "gflops": 171064.1017569409
+    },
+    {
+      "name": "train-B-uniform",
+      "baseline_ms": 25.4264095,
+      "runtime_ms": 40.04039550000001,
+      "speedup": 0.635018939810422,
+      "points": 238.13210242890827,
+      "gflops": 173770.6866436921
+    },
+    {
+      "name": "train-B-hot",
+      "baseline_ms": 25.3615815,
+      "runtime_ms": 40.0081355,
+      "speedup": 0.6339106080062141,
+      "points": 237.7164780023303,
+      "gflops": 173910.8042043099
+    }
+  ]
+}

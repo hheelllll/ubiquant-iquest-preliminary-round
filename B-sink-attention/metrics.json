@@ -1,0 +1,74 @@
+{
+  "problem": "B",
+  "title": "Sink Attention：基于 FA3 融合 8 个 Sink Token",
+  "slug": "sink-attention-fa3-v1",
+  "difficulty": "EXPERT",
+  "contest": "preliminary-round",
+  "contest_url": "https://competition.iquestlab.com/contests/preliminary-round",
+  "submission_id": "cmx1g9rcpj6rab4kcxi39ngpy",
+  "submission_url": "https://competition.iquestlab.com/submissions/cmx1g9rcpj6rab4kcxi39ngpy",
+  "submitted_at_utc": "2026-11-29T06:20:22.587Z",
+  "submitted_at_beijing": "2026-11-29 14:20:22",
+  "language": "Triton",
+  "gpu": "H20",
+  "status": "ACCEPTED",
+  "tests_passed": "6/6",
+  "timing_protocol": "gpu-only-median-fresh-2",
+  "total_runtime_ms": 23.850642,
+  "gflops": 96383.39965377294,
+  "evaluation_ms": 47433,
+  "base_points": 1000,
+  "max_points": 1500,
+  "contest_points": 649.7664,
+  "scoring": "sum over cases of (base_points / N) * min(1.5, baseline_ms / runtime_ms), rounded half-up to 4 decimals",
+  "cases": [
+    {
+      "name": "prefill_b64_s128_d64",
+      "baseline_ms": 0.089631,
+      "runtime_ms": 0.11664,
+      "speedup": 0.7684413580246914,
+      "points": 128.0735596707819,
+      "gflops": 59117.24773662552
+    },
+    {
+      "name": "prefill_b64_short_varlen_d64",
+      "baseline_ms": 0.125919,
+      "runtime_ms": 0.1664645,
+      "speedup": 0.7564315514719354,
+      "points": 126.07192524532257,
+      "gflops": 51100.63543878724
+    },
+    {
+      "name": "prefill_b1_s4096_d128",
+      "baseline_ms": 1.0110815,
+      "runtime_ms": 1.706563,
+      "speedup": 0.5924665541207679,
+      "points": 98.74442568679464,
+      "gflops": 121068.7299794968
+    },
+    {
+      "name": "prefill_b1_s8192_d128",
+      "baseline_ms": 3.611418,
+      "runtime_ms": 6.336556499999999,
+      "speedup": 0.569933843405326,
+      "points": 94.98897390088767,
+      "gflops": 130282.0688959374
+    },
+    {
+      "name": "prefill_b1_s4097_d256",
+      "baseline_ms": 2.070868,
+      "runtime_ms": 3.324695,
+      "speedup": 0.6228745794727035,
+      "points": 103.81242991211725,
+      "gflops": 124349.572647115
+    },
+    {
+      "name": "prefill_b1_s8191_d256",
+      "baseline_ms": 7.1789345,
+      "runtime_ms": 12.199723,
+      "speedup": 0.5884506148213365,
+      "points": 98.07510247022276,
+      "gflops": 135304.4270923201
+    }
+  ]
+}
