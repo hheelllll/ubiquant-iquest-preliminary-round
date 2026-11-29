@@ -27,7 +27,7 @@
 | 硬件 | NVIDIA **H20**（Hopper，sm_90a），单卡 32 GiB 显存 |
 | 语言 | CUDA C++ / Triton / CuTe DSL |
 | 提交 | 每队上限 100 次；每次评测限时 5 分钟（题 E 为 10 分钟） |
-| 参赛规模 | 排名榜共 378 个账号；各题有得分的账号数 题 A 370、题 B 352、题 C 335、题 D 332、题 E 325 |
+| 参赛规模 | 排名榜共 379 个账号；各题有得分的账号数 题 A 372、题 B 356、题 C 342、题 D 337、题 E 331 |
 
 **计分。** 每题的每个性能用例有一个主办方公布的固定基准耗时 `baselineMs`，按相对速度计分，各用例等权，加速比封顶 1.5×：
 
@@ -43,22 +43,22 @@ score = round_half_up( (基础分 / N) × Σ_i min(1.5, baselineMs_i / runTime_i
 
 | 题号 | 题目 | 难度 | 语言 | 得分 | 基础分 | 上限 | 单题名次 | 提交次数 |
 |:--:|---|:--:|---|---:|---:|---:|---:|---:|
-| [A](#problem-a) | Grouped GEMM + SwiGLU 反向融合 | `HARD` | Triton | **939.8037** | 1000 | 1500 | 138 / 378 | 9 |
-| [B](#problem-b) | Sink Attention | `EXPERT` | Triton | **649.7664** | 1000 | 1500 | 196 / 378 | 13 |
-| [C](#problem-c) | ISA Block-Mean Indexer | `EXPERT` | CUDA C++ | **982.4220** | 1500 | 2250 | 153 / 378 | 25 |
-| [D](#problem-d) | Batch-invariant GQA | `EXPERT` | CUDA C++ | **732.3626** | 1000 | 1500 | 159 / 378 | 7 |
-| [E](#problem-e) | FP8 MoE 正反向加速 | `EXPERT` | CUDA C++ | **952.0145** | 1500 | 2250 | 196 / 378 | 21 |
-| | **合计** | | | **4256.3692** | 6000 | **9000** | **162 / 378** | 75 |
+| [A](#problem-a) | Grouped GEMM + SwiGLU 反向融合 | `HARD` | Triton | **939.8037** | 1000 | 1500 | 143 / 379 | 9 |
+| [B](#problem-b) | Sink Attention | `EXPERT` | Triton | **649.7664** | 1000 | 1500 | 207 / 379 | 13 |
+| [C](#problem-c) | ISA Block-Mean Indexer | `EXPERT` | CUDA C++ | **982.4220** | 1500 | 2250 | 163 / 379 | 25 |
+| [D](#problem-d) | Batch-invariant GQA | `EXPERT` | CUDA C++ | **732.3626** | 1000 | 1500 | 170 / 379 | 7 |
+| [E](#problem-e) | FP8 MoE 正反向加速 | `EXPERT` | CUDA C++ | **952.0145** | 1500 | 2250 | 202 / 379 | 21 |
+| | **合计** | | | **4256.3692** | 6000 | **9000** | **173 / 379** | 75 |
 
-- **总分 4256.3692 / 9000，排名 162 / 378**（第 1 名 6845.2694 分，第 161 名 4260.4988 分，第 163 名 4254.8993 分）。
+- **总分 4256.3692 / 9000，排名 173 / 379**（第 1 名 6916.7114 分，第 172 名 4272.1046 分，第 174 名 4249.9767 分）。
 - 共提交 75 次，其中 65 次通过全部正确性检查并计分；上表取每题的最高分。
-- ⚠️ 排名为 **2026-11-29 17:17（北京时间）** 的快照，当时比赛仍在进行（2026-11-29 18:00:00 结束），最终名次可能略有变化；分数为最终成绩（此后未再提交）。
+- 排名与成绩为 **2026-11-29 18:06（北京时间）** 的数据快照，比赛已结束（2026-11-29 18:00:00）。
 
 <a id="problem-a"></a>
 
 ## 题 A · Grouped GEMM + SwiGLU 反向融合
 
-[`A-swiglu-backward/`](A-swiglu-backward/) · Triton · **939.8037 / 1500**（基础分 1000） · 单题 138 / 378 · 9 次提交
+[`A-swiglu-backward/`](A-swiglu-backward/) · Triton · **939.8037 / 1500**（基础分 1000） · 单题 143 / 379 · 9 次提交
 
 **题意。** MoE 反向的一环：输入已按专家排好序的 `dy`、各专家 FC2 权重 `wd`，以及 SwiGLU 的两个输入 `p`、`u`。要求在**单个 kernel** 内完成各专家的 GEMM `D_e = dy @ wd[e]ᵀ` 与 SwiGLU 反向并写出 `dp`、`du`，中间量 D 只能留在片上。8 个性能用例 = 两组 H/I 尺寸（1536/1536、3072/2560）× 近似均匀 / 严重倾斜的专家分布 × 平均 256 / 2048 tokens/专家。
 
@@ -88,7 +88,7 @@ score = round_half_up( (基础分 / N) × Σ_i min(1.5, baselineMs_i / runTime_i
 
 ## 题 B · Sink Attention
 
-[`B-sink-attention/`](B-sink-attention/) · Triton · **649.7664 / 1500**（基础分 1000） · 单题 196 / 378 · 13 次提交
+[`B-sink-attention/`](B-sink-attention/) · Triton · **649.7664 / 1500**（基础分 1000） · 单题 207 / 379 · 13 次提交
 
 **题意。** 变长 causal attention 前向，每个 KV head 额外有 8 个所有序列共享的 sink key（value 为 0、恒可见），要把 sink 融进 online softmax，并同时输出 `out` 与 `lse`。6 个性能用例：D=64 的 64 条序列（定长 / 变长），以及 D=128 / 256 的 4K、8K 长序列。
 
@@ -116,7 +116,7 @@ score = round_half_up( (基础分 / N) × Σ_i min(1.5, baselineMs_i / runTime_i
 
 ## 题 C · ISA Block-Mean Indexer
 
-[`C-isa-block-mean-indexer/`](C-isa-block-mean-indexer/) · CUDA C++ · **982.4220 / 2250**（基础分 1500） · 单题 153 / 378 · 25 次提交
+[`C-isa-block-mean-indexer/`](C-isa-block-mean-indexer/) · CUDA C++ · **982.4220 / 2250**（基础分 1500） · 单题 163 / 379 · 25 次提交
 
 **题意。** ISA（Indexer-based Sparse Attention）的 indexer 部分：对新 token 做投影 → RMSNorm + partial RoPE → 把缓存的原始 key 每 4 个 token 求块均值（FP32 累加后回舍 BF16）再归一化、加 RoPE → `Σ_h relu(q·k)` 打分 → 在块粒度做 top-544 选择（最近 32 块必选 + 512 个竞争名额，同分取块号小者）→ 展开为升序 token id 写出。规模为 E=3072、H=8、D=128；4 个用例覆盖 8K prefill、32K chunked prefill、16K / 128K 长上下文 decode。
 
@@ -142,7 +142,7 @@ score = round_half_up( (基础分 / N) × Σ_i min(1.5, baselineMs_i / runTime_i
 
 ## 题 D · Batch-invariant GQA
 
-[`D-batch-invariant-gqa/`](D-batch-invariant-gqa/) · CUDA C++ · **732.3626 / 1500**（基础分 1000） · 单题 159 / 378 · 7 次提交
+[`D-batch-invariant-gqa/`](D-batch-invariant-gqa/) · CUDA C++ · **732.3626 / 1500**（基础分 1000） · 单题 170 / 379 · 7 次提交
 
 **题意。** vLLM 连续组批场景下的 causal GQA 前向（D=128，GQA 6:1）。核心约束是 **batch-invariant**：同一个逻辑 query 无论单独执行、与 decode / prefill 请求混合组批、还是作为 chunked prefill 的一段，其 `O` 与 `LSE` 都必须与「单独执行完整请求」逐字节一致（区分 ±0，没有容差），同时满足对 FP64 参考的精度门槛。8 个性能用例都是低并发（batch < 8）的 decode / prefill / 混合场景。
 
@@ -171,7 +171,7 @@ score = round_half_up( (基础分 / N) × Σ_i min(1.5, baselineMs_i / runTime_i
 
 ## 题 E · FP8 MoE 正反向加速
 
-[`E-fp8-moe-training/`](E-fp8-moe-training/) · CUDA C++ · **952.0145 / 2250**（基础分 1500） · 单题 196 / 378 · 21 次提交
+[`E-fp8-moe-training/`](E-fp8-moe-training/) · CUDA C++ · **952.0145 / 2250**（基础分 1500） · 单题 202 / 379 · 21 次提交
 
 **题意。** DeepEP dispatch 之后、combine 之前的 routed expert MLP 完整正向 + 反向：FC1（gate / up 交替列）→ SiTU-GLU → FC2 → 按路由概率缩放得到 `y`；反向输出 `dx`、`dprobs` 以及在 `prev` 上累加的 `dw1` / `dw2`。6 个 grouped GEMM 必须用 blockwise FP8（E4M3FN；激活 / 梯度 1×128、权重 128×128 分块 scale）加速，其余计算保持 BF16 / FP32。R = 49152 行、按专家排列；两组尺寸 × 均匀 / 热点路由共 4 个用例。
 
